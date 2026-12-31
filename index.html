@@ -373,17 +373,15 @@ h2 {
    <div class="card-heading">Happy New Year</div>
    <div class="ornament">✧ ♡ ✧</div>
 
-   <div class="photo-frame">
-    <img id="couplePhoto" alt="Our memory" style="display:none">
-    <div class="photo-placeholder" id="photoPlaceholder">
-     <span style="font-size:35px">♡</span>
-     Our favorite memory
-    </div>
-   </div>
 
-   <label class="upload-label">
-    <input type="file" accept="image/*" onchange="uploadPhoto(event)">
-   </label>
+<div class="photo-frame">
+ <img
+  id="couplePhoto"
+  src="images/IMG_3919.jpeg"
+  alt="Our memory"
+  style="display:block"
+ >
+</div>
 
    <div class="tap">แตะการ์ดเพื่ออ่านข้อความ ♡</div>
 
@@ -486,23 +484,6 @@ function updateCountdown(){
 }
 updateCountdown();
 setInterval(updateCountdown,1000);
-
-// Photo upload preview
-let photoURL=null;
-
-function uploadPhoto(event){
- const file=event.target.files[0];
- if(!file)return;
- if(!file.type.startsWith('image/'))return;
-
- if(photoURL)URL.revokeObjectURL(photoURL);
- photoURL=URL.createObjectURL(file);
-
- const img=document.getElementById('couplePhoto');
- img.src=photoURL;
- img.style.display='block';
- document.getElementById('photoPlaceholder').style.display='none';
-}
 
 // Open card
 function openCard(){
